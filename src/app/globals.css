@@ -1,34 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --coral-primary: #ff6b47;
-  --coral-secondary: #ff8a66;
-  --coral-light: #ffe5e0;
-  --gray-50: #f9fafb;
-  --gray-100: #f3f4f6;
-  --gray-900: #111827;
+  --background: #0a0a0f;
+  --foreground: #ffffff;
+  --purple-primary: #8b5cf6;
+  --cyan-primary: #06b6d4;
+  --gray-950: #030712;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-coral-primary: var(--coral-primary);
-  --color-coral-secondary: var(--coral-secondary);
-  --color-coral-light: var(--coral-light);
-  --color-gray-50: var(--gray-50);
-  --color-gray-100: var(--gray-100);
-  --color-gray-900: var(--gray-900);
+  --color-purple-primary: var(--purple-primary);
+  --color-cyan-primary: var(--cyan-primary);
+  --color-gray-950: var(--gray-950);
   --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: var(--font-jetbrains-mono), 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
@@ -45,20 +32,35 @@ html {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #1a1a2e;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--coral-primary);
-  border-radius: 3px;
+  background: linear-gradient(180deg, #8b5cf6, #06b6d4);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--coral-secondary);
+  background: linear-gradient(180deg, #a78bfa, #22d3ee);
+}
+
+/* Performance optimizations */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* GPU acceleration for animations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
 }
 
 /* Line clamp utilities */
@@ -76,6 +78,22 @@ html {
   overflow: hidden;
 }
 
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(to right, #8b5cf6, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 /* Rich Text Editor Styles */
 .rich-text-content {
   font-family: var(--font-sans);
@@ -87,7 +105,7 @@ html {
   font-weight: 700;
   margin-top: 1.5rem;
   margin-bottom: 1rem;
-  color: var(--gray-900);
+  color: var(--foreground);
 }
 
 @media (min-width: 640px) {
@@ -101,7 +119,7 @@ html {
   font-weight: 600;
   margin-top: 1.25rem;
   margin-bottom: 0.75rem;
-  color: var(--gray-900);
+  color: var(--foreground);
 }
 
 @media (min-width: 640px) {
@@ -115,7 +133,7 @@ html {
   font-weight: 600;
   margin-top: 1rem;
   margin-bottom: 0.5rem;
-  color: var(--gray-900);
+  color: var(--foreground);
 }
 
 @media (min-width: 640px) {
@@ -126,7 +144,7 @@ html {
 
 .rich-text-content p {
   margin-bottom: 1rem;
-  color: var(--gray-900);
+  color: #d1d5db;
   font-size: 1rem;
 }
 
@@ -160,11 +178,11 @@ html {
 }
 
 .rich-text-content blockquote {
-  border-left: 4px solid var(--coral-primary);
+  border-left: 4px solid var(--purple-primary);
   padding-left: 1rem;
   margin: 1rem 0;
   font-style: italic;
-  color: #6b7280;
+  color: #9ca3af;
   font-size: 0.95rem;
 }
 
@@ -175,11 +193,12 @@ html {
 }
 
 .rich-text-content code {
-  background-color: #f3f4f6;
+  background-color: rgba(139, 92, 246, 0.1);
   padding: 0.125rem 0.25rem;
   border-radius: 0.25rem;
   font-family: var(--font-mono);
   font-size: 0.8rem;
+  color: #a78bfa;
 }
 
 @media (min-width: 640px) {
@@ -189,12 +208,13 @@ html {
 }
 
 .rich-text-content pre {
-  background-color: #f3f4f6;
+  background-color: rgba(139, 92, 246, 0.1);
   padding: 0.75rem;
   border-radius: 0.5rem;
   overflow-x: auto;
   margin: 1rem 0;
   font-size: 0.8rem;
+  border: 1px solid rgba(139, 92, 246, 0.2);
 }
 
 @media (min-width: 640px) {
@@ -218,12 +238,12 @@ html {
 }
 
 .rich-text-content a {
-  color: var(--coral-primary);
+  color: var(--cyan-primary);
   text-decoration: underline;
 }
 
 .rich-text-content a:hover {
-  color: var(--coral-secondary);
+  color: var(--purple-primary);
 }
 
 .rich-text-content strong {
